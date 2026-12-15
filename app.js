@@ -158,8 +158,10 @@
     kuala: { offset: 8, emoji: "🏙️" }, perth: { offset: 8, emoji: "🦘" }, tokyo: { offset: 9, emoji: "🗼" }
   };
 
+  const requestedLanguage = new URLSearchParams(window.location.search).get("edcloud_lang");
+  const initialLanguage = ["bm", "zh", "en"].includes(requestedLanguage) ? requestedLanguage : "bm";
   const state = {
-    lang: "bm", sound: true, level: "d2", mode: "clock", activity: "read", question: null,
+    lang: initialLanguage, sound: true, level: "d2", mode: "clock", activity: "read", question: null,
     selected: null, wrongSelection: null, solved: false, custom: false, clockInput: 0,
     freeClock: { hour: 10, minute: 10, second: 30 }
   };
